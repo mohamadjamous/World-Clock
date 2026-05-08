@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Clock</title>
+</head>
+
+<body>
+
+    <h1 id="time">Loading...</h1>
+    <button id="open-modal">Change Timezone</button>
+
+   <div class="modal micromodal-slide" id="modal" aria-hidden="true">
+
+  <div class="modal__overlay" tabindex="-1" data-micromodal-close>
+
+    <div class="modal__container" role="dialog">
+
+      <h2>Select Timezone</h2>
+
+      <select id="timezone">
+        <option value="local">local</option>
+        <option value="Europe/London">London</option>
+        <option value="America/New_York">New York</option>
+        <option value="Asia/Tokyo">Tokyo</option>
+      </select>
+
+      <button data-micromodal-close>Close</button>
+
+    </div>
+  </div>
+</div>
+
+
+    <script src="./node_modules/dayjs/dayjs.min.js"></script>
+    <script src="./node_modules/micromodal/dist/micromodal.min.js"></script>
+    <script src="./node_modules/dayjs/plugin/timezone.js"></script>
+    <script src="./node_modules/dayjs/plugin/utc.js"></script>
+
+    <script>
+        MicroModal.init();
+    </script>
+
+    <script>
+
+
+        dayjs.extend(dayjs_plugin_utc);
+        dayjs.extend(dayjs_plugin_timezone);
+        let currentTimezone = 'local';
+
+
+        function updateTime() {
+            let now;
+
+            if (currentTimezone == 'local') {
+                now = dayjs();
+            } else {
+                now = dayjs().tz(currentTimezone);
+            }
+
+            document.getElementById('time').innerText = now.format('YYYY-MM-DD HH:mm:ss');
+        }
+
+        setInterval(updateTime, 1000);
+        updateTime();
+    </script>
+
+
+    <script>
+
+        document.getElementById('open-modal').onclick = () => {
+            MicroModal.show('modal');
+        };
+
+    </script>
+
+
+    <script>
+
+        document.getElementById('timezone').addEventListener('change', (e) =>{
+
+            currentTimezone = e.target.value;            
+            updateTime();
+            MicroModal.close('modal');
+
+        });
+    </script>
+
+
+
+</body>
+
+</html>
